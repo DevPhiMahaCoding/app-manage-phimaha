@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import imgtask from "../../assets/images/imgtask.png";
+import manage from "@/assets/images/manage.png";
 import FooterSau from "@/components/FooterSau";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -80,7 +80,7 @@ export default function Page({ params }: { params: { id: string } }) {
         return;
       }
 
-      const { data } = await supabase.storage
+      const { data } = supabase.storage
         .from("task_bk")
         .getPublicUrl(new_filename);
       image_url = data.publicUrl;
@@ -120,7 +120,7 @@ export default function Page({ params }: { params: { id: string } }) {
         className="w-3/4 mx-auto mt-20 flex flex-col items-center border border-gray-100
                       rounded-lg shadow-xl p-10"
       >
-        <Image src={imgtask} alt="imgtask" width={75} height={75} />
+        <Image src={manage} alt="manage" width={75} height={75} />
         <h1 className="text-xl font-bold">Manage Task App</h1>
         <h1 className="text-lg">Edit Task</h1>
 

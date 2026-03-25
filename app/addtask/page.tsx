@@ -59,7 +59,7 @@ export default function Page() {
         return;
     }
 
-    const {data} = await supabase.storage.from('task_bk').getPublicUrl(new_filename);
+    const {data} = supabase.storage.from('task_bk').getPublicUrl(new_filename);
     const image_url = data.publicUrl;
 
     const {error: insertError} = await supabase.from('tasks').insert({
